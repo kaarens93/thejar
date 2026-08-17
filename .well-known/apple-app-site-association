@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["2TSPH38CSY.com.karensitu.thejar"],
+        "components": [
+          { "/": "/join", "comment": "Invite landing page - opens the app on the join screen" },
+          { "/": "/join/*", "comment": "Same, with the trailing slash GitHub Pages redirects to" },
+          { "/": "/thejar/join", "comment": "The same page when the site is served as a project page under /thejar/" },
+          { "/": "/thejar/join/*", "comment": "Same, with the trailing slash" }
+        ]
+      }
+    ]
+  }
+}

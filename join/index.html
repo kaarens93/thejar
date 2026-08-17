@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a jar — The Jar</title>
+<meta name="description" content="You've been invited to a jar. Open the invite in The Jar for iPhone.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#DAE6DF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1411" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../site.css">
+<style>
+  .invite { text-align: center; padding: 2rem 1.25rem 1.75rem; }
+  .invite .icon { width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 8px 24px -10px var(--shadow); }
+  .invite h1 { font-size: clamp(1.75rem, 6vw, 2.25rem); margin: 1.1rem 0 0.4rem; }
+  .invite .sub { color: var(--ink-2); margin: 0 auto 1.5rem; max-width: 26rem; }
+
+  .code-label {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 0.35rem;
+  }
+  button.code {
+    font: 700 clamp(2rem, 9vw, 2.75rem)/1 var(--mono);
+    letter-spacing: 0.18em;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    padding: 0.5rem 0.75rem 0.5rem 0.9rem;
+    border-radius: 12px;
+    cursor: pointer;
+    text-indent: 0.18em;
+  }
+  button.code:hover { background: color-mix(in srgb, var(--canvas) 60%, transparent); }
+  button.code:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .copied {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--ink-3);
+    height: 1.2rem;
+    margin: 0.15rem 0 1.25rem;
+  }
+  .copied.on { color: var(--accent-deep); }
+
+  .actions { display: flex; flex-direction: column; gap: 0.6rem; max-width: 22rem; margin: 0 auto; }
+  .steps-mini { text-align: left; color: var(--ink-2); font-size: 0.9375rem; margin: 1.5rem auto 0; max-width: 26rem; }
+  .steps-mini ol { padding-left: 1.25rem; margin: 0.4rem 0 0; }
+  .steps-mini li { margin-bottom: 0.35rem; }
+  .fallback { display: none; }
+  .fallback.on { display: block; }
+  .not-iphone { color: var(--ink-3); font-size: 0.875rem; margin-top: 1.25rem; }
+  .fine { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); margin-top: 1.5rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <a class="home" href="../">
+      <img class="mark" src="../assets/mark.png" alt="" width="44" height="44">
+      <p class="wordmark">The Jar</p>
+    </a>
+    <span class="stamp">Invite</span>
+  </header>
+
+  <div class="card invite">
+    <img class="icon" src="../assets/app-icon.png" alt="" width="84" height="84">
+    <h1 id="headline">You're invited to a jar</h1>
+    <p class="sub" id="sub">Open it in The Jar to join. If you don't have the app yet, grab it below — the code will still work.</p>
+
+    <div id="code-block">
+      <p class="code-label">Join code</p>
+      <button class="code" id="code" type="button" title="Tap to copy">——————</button>
+      <p class="copied" id="copied">tap to copy</p>
+    </div>
+
+    <div class="actions">
+      <a class="button block" id="open" href="#">Open in The Jar</a>
+      <a class="button secondary block" id="get" href="../support/#beta">Get the app</a>
+    </div>
+
+    <div class="steps-mini fallback" id="fallback">
+      <strong>Don't have The Jar yet?</strong>
+      <ol>
+        <li>Install TestFlight from the App Store, then The Jar through the link above.</li>
+        <li>Sign in with Apple and pick a name.</li>
+        <li>Come back and tap <em>Open in The Jar</em> — or tap <strong>+</strong> → <strong>Join with a code</strong> and type the code in.</li>
+      </ol>
+    </div>
+
+    <p class="not-iphone" id="not-iphone" hidden>The Jar is an iPhone app. Open this link on your iPhone, or note the code and enter it there.</p>
+    <p class="fine">The code doesn't expire. It only lets you claim the seat that was set aside for you.</p>
+  </div>
+
+  <footer>
+    <nav aria-label="Site">
+      <a href="../">Home</a>
+      <a href="../support/">Support</a>
+      <a href="../privacy/">Privacy policy</a>
+    </nav>
+    <p>The Jar records obligations between people. It does not hold, move, or transfer money.</p>
+  </footer>
+
+</div>
+<script src="../config.js"></script>
+<script>
+  (function () {
+    var cfg = window.THEJAR || {};
+    var alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+    // ?code=ABC234 is the canonical form; #ABC234 is accepted so a link can carry the
+    // code without it reaching the server log at all.
+    function readCode() {
+      var params = new URLSearchParams(location.search);
+      var raw = params.get("code") || location.hash.replace(/^#/, "") || "";
+      var cleaned = "";
+      raw.toUpperCase().split("").forEach(function (ch) {
+        if (alphabet.indexOf(ch) !== -1 && cleaned.length < 6) cleaned += ch;
+      });
+      return cleaned.length === 6 ? cleaned : "";
+    }
+
+    var code = readCode();
+    var codeEl = document.getElementById("code");
+    var copied = document.getElementById("copied");
+    var open = document.getElementById("open");
+    var get = document.getElementById("get");
+    var fallback = document.getElementById("fallback");
+    var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    if (cfg.appStore) { get.href = cfg.appStore; get.textContent = "Get it on the App Store"; }
+    else if (cfg.testflight) { get.href = cfg.testflight; get.textContent = "Get the beta on TestFlight"; }
+
+    if (!code) {
+      document.getElementById("headline").textContent = "Join a jar";
+      document.getElementById("sub").textContent = "Ask whoever invited you for their invite link, or type their six-character code into the app: tap + → Join with a code.";
+      document.getElementById("code-block").hidden = true;
+      open.hidden = true;
+      return;
+    }
+
+    codeEl.textContent = code;
+    document.title = "Join code " + code + " — The Jar";
+    open.href = (cfg.scheme || "thejar") + "://join?code=" + code;
+
+    codeEl.addEventListener("click", function () {
+      var done = function () {
+        copied.textContent = "copied";
+        copied.classList.add("on");
+        setTimeout(function () { copied.textContent = "tap to copy"; copied.classList.remove("on"); }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, done);
+      else done();
+    });
+
+    // If the app opens, this page goes to the background and the timer never matters. If
+    // nothing happens, the app is not installed — say so, without navigating anywhere.
+    open.addEventListener("click", function () {
+      setTimeout(function () {
+        if (document.visibilityState === "visible") fallback.classList.add("on");
+      }, 1400);
+    });
+
+    if (!isIOS) document.getElementById("not-iphone").hidden = false;
+  })();
+</script>
+</body>
+</html>

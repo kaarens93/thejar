@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — The Jar</title>
+<meta name="description" content="Help with The Jar for iPhone: getting the beta, joining a jar, invites, settling up, deleting your account, and how to reach us.">
+<meta name="theme-color" content="#DAE6DF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1411" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../site.css">
+<style>
+  .qa { border-top: 1px solid var(--rule); }
+  .qa details { border-bottom: 1px solid var(--rule); }
+  .qa summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 1rem 0;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary::before {
+    content: "+";
+    font-family: var(--mono);
+    color: var(--accent);
+    width: 1rem;
+    flex: none;
+  }
+  .qa details[open] summary::before { content: "–"; }
+  .qa .a { padding: 0 0 1.125rem 1.75rem; color: var(--ink-2); font-size: 0.9375rem; }
+  .qa .a p { margin-bottom: 0.6rem; }
+  .contact { margin-top: 1rem; }
+  .contact .button { margin-right: 0.5rem; margin-bottom: 0.5rem; }
+  .fine { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); margin-top: 0.75rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <a class="home" href="../">
+      <img class="mark" src="../assets/mark.png" alt="" width="44" height="44">
+      <p class="wordmark">The Jar</p>
+    </a>
+    <span class="stamp">Support</span>
+  </header>
+
+  <h1>Need a hand?</h1>
+  <p class="standfirst">
+    The Jar is a small app made by one person, so you'll get a reply from the person who
+    made it. Bugs, ideas, confusion — all welcome.
+  </p>
+
+  <div class="callout" id="contact">
+    <p class="eyebrow">Get in touch</p>
+    <h2>Email works best.</h2>
+    <p>
+      Say what you were trying to do, what happened instead, and how to make it happen
+      again if you can. A screenshot helps more than you'd think.
+    </p>
+    <p class="contact">
+      <a class="button" id="mail" href="mailto:karensitu@ymail.com?subject=The%20Jar%20feedback">Email karensitu@ymail.com</a>
+    </p>
+    <p class="fine">Replies usually within a couple of days. Beta testers can also use TestFlight → The Jar → Send Beta Feedback, which attaches your device details automatically.</p>
+  </div>
+
+  <section id="beta">
+    <p class="eyebrow">Getting the app</p>
+    <h2>The Jar is in beta on iPhone.</h2>
+    <p style="color: var(--ink-2)">
+      It ships through TestFlight, Apple's beta app. Install TestFlight from the App Store,
+      then open the invite link — you'll get one from whoever invited you, or from us.
+    </p>
+    <p id="beta-cta"></p>
+    <p class="fine">Requires iOS 26 or later · Sign in with Apple · no email, no password.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">Common questions</p>
+    <h2>Quick answers.</h2>
+
+    <div class="qa">
+      <details>
+        <summary>Someone sent me a link or a code. How do I join their jar?</summary>
+        <div class="a">
+          <p>Install The Jar, sign in, then tap the link again — it opens the app on the join screen with the code filled in. If you only have the six-character code, open the app, tap <strong>+</strong> in the top corner, choose <strong>Join with a code</strong>, and type it in.</p>
+          <p>If the jar has more than one open invite, the app asks which name is yours so your history lands in the right place.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>The join screen says the jar isn't waiting on anyone.</summary>
+        <div class="a">
+          <p>Whoever runs the jar has to add you by name first — that's what creates the invite your code claims. Ask them to open the jar, go to <strong>Jar settings → Add someone</strong>, and send you the invite again.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>I reported something by mistake.</summary>
+        <div class="a">
+          <p>You have sixty seconds to tap <strong>Undo</strong> on the report screen — it disappears completely, as if it never happened. After that, the person it was about can <strong>dispute</strong> it, which voids it and leaves a note in history.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What does "auto-confirm" mean?</summary>
+        <div class="a">
+          <p>A violation waits 48 hours for the person it names to confirm or dispute it. If they say nothing, it confirms on its own and is labelled that way so everyone can see how it resolved. Silence isn't a defence — but disputing at any point before the deadline stops it.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Does The Jar move money?</summary>
+        <div class="a">
+          <p>Never. It keeps score. When you settle up, it shows you who owes whom and, if you've added a Venmo username, opens Venmo with the amount already filled in. It doesn't hold, send, or check on any payment — you mark the period settled yourself.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How do I leave a jar?</summary>
+        <div class="a">
+          <p>Open the jar → <strong>⋯</strong> → <strong>Jar settings</strong> → <strong>Leave jar</strong>. Anything outstanding is cleared, not collected; your past entries stay in everyone's history.</p>
+        </div>
+      </details>
+
+      <details id="delete">
+        <summary>How do I delete my account?</summary>
+        <div class="a">
+          <p><strong>Settings → Delete account</strong>. Your profile and sign-in are removed; your entries in shared jars become “Former member” so other people's history stays intact. Jars you own pass to the longest-standing member, or are deleted if nobody else has an account. Details in the <a href="../privacy/#7-deleting-your-account">privacy policy</a>.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>I signed in and my jars are gone.</summary>
+        <div class="a">
+          <p>Almost always a different Apple Account. Sign out from Settings and sign back in with the one you used before. Deleting and reinstalling the app doesn't sign you out — the session lives in the keychain — so a reinstall alone won't reset anything.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <nav aria-label="Site">
+      <a href="../">Home</a>
+      <a href="../privacy/">Privacy policy</a>
+      <a href="../terms/">Terms of use</a>
+      <a href="../join/">Join a jar</a>
+    </nav>
+    <p>The Jar records obligations between people. It does not hold, move, or transfer money.</p>
+    <p>18+.</p>
+  </footer>
+
+</div>
+<script src="../config.js"></script>
+<script>
+  (function () {
+    var cfg = window.THEJAR || {};
+    var cta = document.getElementById("beta-cta");
+    if (cfg.appStore) {
+      cta.innerHTML = '<a class="button" href="' + cfg.appStore + '">Get it on the App Store</a>';
+    } else if (cfg.testflight) {
+      cta.innerHTML = '<a class="button" href="' + cfg.testflight + '">Join the TestFlight beta</a>';
+    } else {
+      cta.innerHTML = '<a class="button secondary" href="mailto:' + (cfg.support || 'karensitu@ymail.com') + '?subject=The%20Jar%20beta%20invite">Ask for a beta invite</a>';
+    }
+  })();
+</script>
+</body>
+</html>
