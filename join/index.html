@@ -17,18 +17,13 @@
   .invite h1 { font-size: clamp(1.75rem, 6vw, 2.25rem); margin: 1.1rem 0 0.4rem; }
   .invite .sub { color: var(--ink-2); margin: 0 auto 1.5rem; max-width: 26rem; }
 
-  .code-label {
-    font-family: var(--mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin: 0 0 0.35rem;
-  }
+  .code-label { font-size: 0.8125rem; color: #4A5B66; margin: 0; }
+  /* The code sits on the paper label from the front of a jar. */
+  #code-block:not([hidden]) { display: inline-block; background: var(--plate); color: #16222B; border-radius: 14px; rotate: -1.5deg; padding: 0.9rem 1rem 0.5rem; margin-bottom: 1.5rem; }
   button.code {
     font: 700 clamp(2rem, 9vw, 2.75rem)/1 var(--mono);
     letter-spacing: 0.18em;
-    color: var(--ink);
+    color: inherit;
     background: transparent;
     border: 0;
     padding: 0.5rem 0.75rem 0.5rem 0.9rem;
@@ -36,16 +31,15 @@
     cursor: pointer;
     text-indent: 0.18em;
   }
-  button.code:hover { background: color-mix(in srgb, var(--canvas) 60%, transparent); }
-  button.code:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  button.code:hover { background: #16222B12; }
+  button.code:focus-visible { outline: 2px solid #16222B; outline-offset: 2px; }
   .invite p.copied {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--ink-3);
-    height: 1.2rem;
-    margin: 0.15rem 0 1.25rem;
+    font-size: 0.8125rem;
+    color: #4A5B66;
+    height: 1.3rem;
+    margin: 0;
   }
-  .invite p.copied.on { color: var(--accent-deep); }
+  .invite p.copied.on { color: #075748; font-weight: 600; }
 
   .actions { display: flex; flex-direction: column; gap: 0.6rem; max-width: 22rem; margin: 0 auto; }
   .steps-mini { text-align: left; color: var(--ink-2); font-size: 0.9375rem; margin: 1.5rem auto 0; max-width: 26rem; }
@@ -55,24 +49,26 @@
   .fallback { display: none; }
   .fallback.on { display: block; }
   .not-iphone { color: var(--ink-3); font-size: 0.875rem; margin-top: 1.25rem; }
-  .fine { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); margin-top: 1.5rem; }
+  .fine { font-size: 0.875rem; color: var(--ink-3); margin-top: 1.5rem; }
 </style>
 </head>
-<body>
+<body class="sub">
+<header class="top">
+  <a class="home" href="../"><img src="../assets/mark.svg" alt="" width="26" height="38"><span>The Jar</span></a>
+  <nav aria-label="Main">
+    <a class="opt" href="../#how">How it works</a>
+    <a href="../support/">Support</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="../developer/">Developer</a>
+  </nav>
+</header>
 <div class="wrap">
 
-  <header class="masthead">
-    <a class="home" href="../">
-      <img class="mark" src="../assets/mark.png" alt="" width="44" height="44">
-      <p class="wordmark">The Jar</p>
-    </a>
-    <span class="stamp">Invite</span>
-  </header>
 
   <div class="card invite">
     <img class="icon" src="../assets/app-icon.png" alt="" width="84" height="84">
     <h1 id="headline">You're invited to a jar</h1>
-    <p class="sub" id="sub">Open it in The Jar to join. If you don't have the app yet, grab it below — the code will still work.</p>
+    <p class="sub" id="sub">Open it in The Jar to join. If you don't have the app yet, get it below. The code will still work.</p>
 
     <div id="code-block">
       <p class="code-label">Join code</p>

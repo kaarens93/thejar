@@ -16,21 +16,23 @@
   .app div { flex: 1 1 15rem; }
   .app p { color: var(--ink-2); }
   .facts { margin: 0; }
-  .facts div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.5rem; padding: 0.9rem 0; border-top: 1px solid var(--rule); }
+  .facts div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.5rem; padding: 0.9rem 0; border-top: 1px dashed var(--dash); }
   .facts dt { color: var(--ink-2); }
   .facts dd { margin: 0; font-weight: 600; }
 </style>
 </head>
-<body>
+<body class="sub">
+<header class="top">
+  <a class="home" href="../"><img src="../assets/mark.svg" alt="" width="26" height="38"><span>The Jar</span></a>
+  <nav aria-label="Main">
+    <a class="opt" href="../#how">How it works</a>
+    <a href="../support/">Support</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="../developer/" aria-current="page">Developer</a>
+  </nav>
+</header>
 <div class="wrap">
 
-  <header class="masthead">
-    <a class="home" href="../">
-      <img class="mark" src="../assets/mark.png" alt="" width="44" height="44">
-      <p class="wordmark">The Jar</p>
-    </a>
-    <span class="stamp">Developer</span>
-  </header>
 
   <h1>Karen Situ</h1>
   <p class="standfirst">I make The Jar, a small iPhone app for keeping score of small offenses. If you email, I’m the one who writes back.</p>

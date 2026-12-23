@@ -11,8 +11,13 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../site.css">
 <style>
-  .qa { border-top: 1px solid var(--rule); }
-  .qa details { border-bottom: 1px solid var(--rule); }
+  .qa { border-top: 1px dashed var(--dash); interpolate-size: allow-keywords; }
+  .qa details { border-bottom: 1px dashed var(--dash); }
+  @media (prefers-reduced-motion: no-preference) {
+    .qa details::details-content { height: 0; opacity: 0; overflow: clip; transition: height 0.28s cubic-bezier(.3,.9,.4,1), opacity 0.2s, content-visibility 0.28s allow-discrete; }
+    .qa details[open]::details-content { height: auto; opacity: 1; }
+    .qa summary::before { transition: rotate 0.28s; }
+  }
   .qa summary {
     cursor: pointer;
     list-style: none;
@@ -27,28 +32,32 @@
   .qa summary::before {
     content: "+";
     font-family: var(--mono);
-    color: var(--accent);
+    color: var(--accent-deep);
     width: 1rem;
+    text-align: center;
     flex: none;
   }
-  .qa details[open] summary::before { content: "–"; }
+  .qa details[open] summary::before { rotate: 45deg; }
+  .qa summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
   .qa .a { padding: 0 0 1.125rem 1.75rem; color: var(--ink-2); font-size: 0.9375rem; }
   .qa .a p { margin-bottom: 0.6rem; }
   .contact { margin-top: 1rem; }
   .contact .button { margin-right: 0.5rem; margin-bottom: 0.5rem; }
-  .fine { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); margin-top: 0.75rem; }
+  .fine { font-size: 0.875rem; color: var(--ink-3); margin-top: 0.75rem; }
 </style>
 </head>
-<body>
+<body class="sub">
+<header class="top">
+  <a class="home" href="../"><img src="../assets/mark.svg" alt="" width="26" height="38"><span>The Jar</span></a>
+  <nav aria-label="Main">
+    <a class="opt" href="../#how">How it works</a>
+    <a href="../support/" aria-current="page">Support</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="../developer/">Developer</a>
+  </nav>
+</header>
 <div class="wrap">
 
-  <header class="masthead">
-    <a class="home" href="../">
-      <img class="mark" src="../assets/mark.png" alt="" width="44" height="44">
-      <p class="wordmark">The Jar</p>
-    </a>
-    <span class="stamp">Support</span>
-  </header>
 
   <h1>Need a hand?</h1>
   <p class="standfirst">
@@ -57,7 +66,7 @@
   </p>
 
   <div class="callout" id="contact">
-    <h2>Email works best.</h2>
+    <h2>Email works best</h2>
     <p>
       Say what you were trying to do, what happened instead, and how to make it happen
       again if you can. A screenshot helps more than you'd think.
@@ -69,7 +78,7 @@
   </div>
 
   <section id="beta">
-    <h2>The Jar is on the App Store.</h2>
+    <h2>The Jar is on the App Store</h2>
     <p style="color: var(--ink-2)">
       It's listed as <strong>Accountability Jar</strong>. If someone invited you, install it,
       sign in, then open their invite link again.

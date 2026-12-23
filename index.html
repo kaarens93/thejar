@@ -11,216 +11,179 @@
 <meta property="og:description" content="A swear jar you can point at anything. Set the rule. Break the rule. Pay the price.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaarens93.github.io/thejar/">
-<meta property="og:image" content="https://kaarens93.github.io/thejar/assets/app-icon.png">
+<meta property="og:image" content="https://kaarens93.github.io/thejar/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#DEE4E9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A1014" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="site.css">
-<style>
-  body { overflow-x: clip; }
-  .band { padding: clamp(3.5rem, 8vw, 6.5rem) max(1.25rem, calc((100vw - 70rem) / 2)); }
-  .band h2 { font-size: clamp(1.875rem, 4.6vw, 3rem); line-height: 1.06; margin-bottom: 0.9rem; max-width: 20ch; }
-  .band .intro { color: var(--ink-2); font-size: 1.125rem; max-width: 36rem; }
-
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-         padding: 1.25rem max(1.25rem, calc((100vw - 70rem) / 2)); }
-  .top .home { display: flex; align-items: center; gap: 0.6rem; color: var(--ink); text-decoration: none; }
-  .top nav { display: flex; gap: clamp(0.9rem, 3vw, 1.75rem); }
-  .top nav a { color: var(--ink-2); text-decoration: none; font-size: 0.9375rem; padding: 0.6rem 0; }
-  .top nav a:hover { color: var(--ink); text-decoration: underline; }
-
-  /* Hero: the jar, and the things that put money in it. */
-  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem; align-items: center;
-          padding: 1.5rem max(1.25rem, calc((100vw - 70rem) / 2)) 5rem; }
-  .hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.25rem); }
-  .hero .standfirst { margin-bottom: 1.75rem; }
-  .kind { margin: 0 0 0.75rem; color: var(--ink-2); font-weight: 600; }
-  .under { color: var(--ink-2); font-size: 0.875rem; margin: 1rem 0 0; }
-
-  .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr) minmax(0, 1fr); align-items: center; position: relative; }
-  .side { display: flex; flex-direction: column; gap: 1.5rem; z-index: 1; }
-  .side:last-of-type button:nth-child(2), .side:first-of-type button:nth-child(2) { translate: 0 0; }
-  .offence { font: inherit; color: var(--ink); background: none; border: 0; padding: 0.35rem 0; cursor: pointer;
-             display: grid; justify-items: center; gap: 0.2rem; border-radius: 16px; }
-  .offence img { width: min(100%, 84px); height: auto; aspect-ratio: 1; transition: transform 0.16s ease; }
-  .offence:hover img { transform: translateY(-4px) rotate(-4deg); }
-  .offence:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-  .offence span { font-size: 0.8125rem; line-height: 1.2; color: var(--ink-2); text-align: center; }
-  .offence b { font: 700 0.875rem var(--mono); }
-  .jar { position: relative; width: 84%; margin: 0 auto; }
-  .jar img { display: block; width: 100%; height: auto; }
-  .jar::before { content: ""; position: absolute; left: -4%; right: -12%; bottom: -2.5%; height: 8%; border-radius: 50%; background: #0A141B40; }
-  .jar img { position: relative; }
-  .label { position: absolute; left: 50%; top: 63%; translate: -50% -50%; rotate: -2deg; width: 72%;
-           background: #EBDFCA; color: #16222B; border-radius: 8px; padding: 0.45rem 0.2rem; text-align: center; }
-  .label output { display: block; font: 700 clamp(1.15rem, 2.6vw, 1.95rem)/1.1 var(--mono); }
-  .label small { font-size: clamp(0.6875rem, 1.2vw, 0.8125rem); color: #4A5B66; }
-  .try { grid-column: 1 / -1; text-align: center; font-size: 0.875rem; color: var(--ink-2); margin: 0.5rem 0 0; }
-
-  /* Steps */
-  .paper { background: var(--paper); }
-  .steps { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); }
-  .steps h3 { font-size: 1.3125rem; margin: 1.75rem 0 0.4rem; }
-  .steps p { color: var(--ink-2); font-size: 1rem; }
-  .phone { display: block; background: #11181D; padding: 2.4%; border-radius: 15.5% / 7.4%; max-width: 19rem; margin: 0 auto;
-           box-shadow: 0 26px 50px -26px #0A141B80; }
-  .phone img { display: block; width: 100%; height: auto; border-radius: 13.9% / 6.4%; }
-
-  /* Jars people keep: the app's own tile colours */
-  .jars { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-  .jars li { color: #fff; border-radius: 26px; padding: clamp(1.25rem, 3vw, 2rem); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1.25rem; align-items: start; }
-  .jars img { width: clamp(64px, 9vw, 104px); height: auto; }
-  .jars h3 { font-size: 1.375rem; margin: 0; }
-  .jars .who { margin: 0 0 0.9rem; font-size: 0.9375rem; }
-  .jars dl { grid-column: 1 / -1; margin: 1rem 0 0; }
-  .jars dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-top: 1px solid #ffffff40; }
-  .jars dd { margin: 0; font-family: var(--mono); font-weight: 600; }
-
-  /* Money */
-  .money { background: #16222B; color: #EDF2F5; }
-  .money .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin-top: 2.5rem; }
-  .money .intro, .money .cols p { color: #B9C6CE; }
-  .money h3 { font-size: 1.1875rem; }
-
-  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 7vw, 6rem); }
-  .split h2 { font-size: clamp(1.625rem, 3.4vw, 2.25rem); }
-  .split p, .split li { color: var(--ink-2); }
-  .split ul { padding-left: 1.2rem; margin: 0 0 1.25rem; }
-  .split li { margin-bottom: 0.4rem; }
-
-  .last { background: var(--paper); text-align: center; }
-  .last h2 { margin-inline: auto; }
-  .last img.big { width: min(12rem, 45vw); height: auto; }
-  .home-foot { margin: 0; border: 0; padding: 2.5rem max(1.25rem, calc((100vw - 70rem) / 2)) 3rem; }
-
-  @media (max-width: 820px) {
-    .hero { grid-template-columns: minmax(0, 1fr); padding-bottom: 3.5rem; gap: 1.75rem; }
-    .stage { max-width: 34rem; width: 100%; margin: 0 auto; }
-    .steps { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; max-width: 26rem; margin-inline: auto; }
-    .phone { max-width: 16rem; }
-    .money .cols, .split { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (max-width: 620px) {
-    .jars { grid-template-columns: minmax(0, 1fr); }
-    .side { gap: 0.75rem; }
-    .top nav a.opt { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) { .offence img { transition: none; } .offence:hover img { transform: none; } }
-</style>
+<link rel="stylesheet" href="home.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
 <header class="top">
-  <a class="home" href="./"><img class="mark" src="assets/mark.png" alt="" width="44" height="44"><span class="wordmark">The Jar</span></a>
+  <a class="home" href="./"><img src="assets/mark.svg" alt="" width="26" height="38"><span>The Jar</span></a>
   <nav aria-label="Main">
     <a class="opt" href="#how">How it works</a>
-    <a href="privacy/">Privacy</a>
     <a href="support/">Support</a>
+    <a href="privacy/">Privacy</a>
     <a href="developer/">Developer</a>
   </nav>
 </header>
 
 <main>
 <section class="hero">
-  <div>
-    <p class="kind">A swear jar for any rule</p>
+  <div class="pitch">
     <h1>Set the rule. Break the rule. Pay the price.</h1>
-    <p class="standfirst">Put a price on the habit and someone you know on the other side. A dollar for dishes in the sink. Twenty-five cents for a wet towel on the bed, and yes, they will report you.</p>
+    <p class="standfirst">The Jar is a swear jar for any rule. Put a price on the habit and someone you know on the other side. A dollar for dishes in the sink. A quarter for a wet towel on the bed, and yes, they will report you.</p>
     <a class="badge" data-store href="https://apps.apple.com/app/id6801817488"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="180" height="60"></a>
     <p class="under">Free for iPhone, iOS 26 or later. Listed as <strong>Accountability Jar</strong>.</p>
   </div>
 
-  <div class="stage" id="stage">
-    <div class="side">
-      <button class="offence" type="button" data-cents="100"><img src="assets/icons/bleep.webp" alt="" width="84" height="84"><span>Swearing</span><b>$1.00</b></button>
-      <button class="offence" type="button" data-cents="100"><img src="assets/icons/dishes.webp" alt="" width="84" height="84"><span>Dishes in the sink</span><b>$1.00</b></button>
-      <button class="offence" type="button" data-cents="25"><img src="assets/icons/towel.webp" alt="" width="84" height="84"><span>Towel on the bed</span><b>$0.25</b></button>
+  <div class="stage">
+    <svg class="jar" id="jar" viewBox="226 60 576 850" role="img" aria-label="A green glass jar, partly full of coins">
+      <defs>
+        <g id="coin"><ellipse cy="13.2" rx="66" ry="40.9" fill="#9A7434" stroke="#2E3D36" stroke-width="11"/><ellipse rx="66" ry="40.9" fill="#D9B45F" stroke="#2E3D36" stroke-width="11"/><ellipse rx="50.2" ry="31.1" fill="#C29A4D"/></g>
+        <clipPath id="glass"><path d="M366 380C360 440 270 430 270 510V770C270 846 300 872 372 872H656C728 872 758 846 758 770V510C758 430 668 440 662 380Z"/></clipPath>
+        <clipPath id="slot"><rect x="0" y="-900" width="1024" height="1201"/></clipPath>
+      </defs>
+      <ellipse class="shade" cx="514" cy="874" rx="264" ry="28"/>
+      <g id="vessel" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M366 380C360 440 270 430 270 510V770C270 846 300 872 372 872H656C728 872 758 846 758 770V510C758 430 668 440 662 380Z" fill="#A3CDBF"/>
+        <g clip-path="url(#glass)" id="pile">
+        <g class="in" transform="translate(352 812) rotate(5.7)"><g><use href="#coin"/></g></g>
+        <g class="in" transform="translate(452 820) rotate(-3.4)"><g><use href="#coin"/></g></g>
+        <g class="in" transform="translate(560 818) rotate(2.9)"><g><use href="#coin"/></g></g>
+        <g class="in" transform="translate(668 810) rotate(-6.9)"><g><use href="#coin"/></g></g>
+        <g class="in" transform="translate(400 762) rotate(-8.0)"><g><use href="#coin"/></g></g>
+        <g class="in" hidden transform="translate(510 768) rotate(4.6)"><g><use href="#coin"/></g></g>
+        <g class="in" hidden transform="translate(622 760) rotate(6.9)"><g><use href="#coin"/></g></g>
+        <g class="in" hidden transform="translate(346 742) rotate(17.2)"><g><use href="#coin"/></g></g>
+        <g class="in" hidden transform="translate(690 742) rotate(-14.3)"><g><use href="#coin"/></g></g>
+        <g class="in" hidden transform="translate(456 712) rotate(5.7)"><g><use href="#coin"/></g></g>
+        <g class="in" hidden transform="translate(570 708) rotate(-4.6)"><g><use href="#coin"/></g></g>
+        <g class="in" hidden transform="translate(516 662) rotate(2.9)"><g><use href="#coin"/></g></g>
+        <path d="M366 380C360 440 270 430 270 510V770C270 846 300 872 372 872H656C728 872 758 846 758 770V510C758 430 668 440 662 380Z" fill="#7BB5A2" opacity=".16"/>
+        </g>
+        <g fill="none" stroke="#2E3D36" stroke-width="15">
+          <path d="M366 380C360 440 270 430 270 510V770C270 846 300 872 372 872H656C728 872 758 846 758 770V510C758 430 668 440 662 380Z"/><path d="M326 592V520C326 482 340 468 366 458"/>
+          <path d="M313 300V362C340 412 688 412 714 362V300Z" fill="#3E8870"/><ellipse cx="513.5" cy="300" rx="200.5" ry="42" fill="#6C9F8C"/>
+          <path d="M446 302H582"/>
+        </g>
+      </g>
+      <g clip-path="url(#slot)" id="air"></g>
+    </svg>
+    <div class="slip">
+      <h2>Which of these was you?</h2>
+      <ul>
+        <li><button type="button" data-cents="100" data-name="Swearing"><span class="plate"><img src="assets/icons/bleep.webp" alt="" width="44" height="44"></span><span class="what">Swearing<span class="times"></span></span><span class="amt">$1.00</span></button></li>
+        <li><button type="button" data-cents="100" data-name="Dishes in the sink"><span class="plate"><img src="assets/icons/dishes.webp" alt="" width="44" height="44"></span><span class="what">Dishes in the sink<span class="times"></span></span><span class="amt">$1.00</span></button></li>
+        <li><button type="button" data-cents="25" data-name="Wet towel on the bed"><span class="plate"><img src="assets/icons/towel.webp" alt="" width="44" height="44"></span><span class="what">Wet towel on the bed<span class="times"></span></span><span class="amt">$0.25</span></button></li>
+        <li><button type="button" data-cents="100" data-name="Phone at dinner"><span class="plate"><img src="assets/icons/phone.webp" alt="" width="44" height="44"></span><span class="what">Phone at dinner<span class="times"></span></span><span class="amt">$1.00</span></button></li>
+        <li><button type="button" data-cents="100" data-name="Said “circle back”"><span class="plate"><img src="assets/icons/speech.webp" alt="" width="44" height="44"></span><span class="what">Said “circle back”<span class="times"></span></span><span class="amt">$1.00</span></button></li>
+      </ul>
+      <p class="tab"><span>Your tab</span><output class="roll" id="tab" aria-live="polite">$0.00</output></p>
     </div>
-    <div class="jar" id="jar">
-      <img src="assets/jar.webp" alt="A green glass jar with a coin dropping into its lid" width="492" height="718">
-      <div class="label"><output id="total" aria-live="polite">$9.25</output><small>this week</small></div>
-    </div>
-    <div class="side">
-      <button class="offence" type="button" data-cents="100"><img src="assets/icons/phone.webp" alt="" width="84" height="84"><span>Phone at dinner</span><b>$1.00</b></button>
-      <button class="offence" type="button" data-cents="200"><img src="assets/icons/coffee.webp" alt="" width="84" height="84"><span>Late to standup</span><b>$2.00</b></button>
-      <button class="offence" type="button" data-cents="100"><img src="assets/icons/speech.webp" alt="" width="84" height="84"><span>“Circle back”</span><b>$1.00</b></button>
-    </div>
-    <p class="try">Guilty of something? Tap it.</p>
   </div>
 </section>
 
-<section class="band paper" id="how">
+<section class="how" id="how">
   <h2>How a dollar ends up in the jar</h2>
-  <p class="intro">You write the rules: what it costs, who it applies to and who gets paid.</p>
-  <ol class="steps">
-    <li>
-      <span class="phone"><img src="assets/screens/report.webp" alt="The report screen: choose the rule, choose who broke it, add a note" width="660" height="1434" loading="lazy"></span>
-      <h3>Catch it</h3>
-      <p>Pick the rule, then the culprit. Reporting yourself is allowed and, frankly, respected. You get sixty seconds to undo.</p>
-    </li>
-    <li>
-      <span class="phone"><img src="assets/screens/confirm.webp" alt="A pending report of a wet towel on the bed, with buttons to confirm or dispute" width="660" height="1434" loading="lazy"></span>
-      <h3>Own it, or dispute it</h3>
-      <p>The accused confirms or disputes. Forty-eight hours of silence counts as a yes.</p>
-    </li>
-    <li>
-      <span class="phone"><img src="assets/screens/settle.webp" alt="An itemized receipt showing Karen owes Alex 25 cents" width="660" height="1434" loading="lazy"></span>
-      <h3>Settle up</h3>
-      <p>One itemized receipt says who owes whom. Pay each other however you normally do, then mark it settled.</p>
-    </li>
-  </ol>
+  <div class="story">
+    <ol>
+      <li data-step="0">
+        <h3>Catch it</h3>
+        <p>Pick the rule, then the culprit. Reporting yourself is allowed and, frankly, respected. You get sixty seconds to undo.</p>
+        <span class="phone inline"><img src="assets/screens/report.webp" alt="The report screen: choose the rule, choose who broke it, add a note" width="660" height="1434" loading="lazy"></span>
+      </li>
+      <li data-step="1">
+        <h3>Own it, or dispute it</h3>
+        <p>The accused confirms or disputes. Forty-eight hours of silence counts as a yes.</p>
+        <span class="phone inline"><img src="assets/screens/confirm.webp" alt="A pending report of a wet towel on the bed, with buttons to confirm or dispute" width="660" height="1434" loading="lazy"><span class="inked" aria-hidden="true">Confirmed</span></span>
+      </li>
+      <li data-step="2">
+        <h3>Settle up</h3>
+        <p>One itemized receipt says who owes whom. Pay each other however you normally do, then mark it settled.</p>
+        <span class="phone inline"><img src="assets/screens/settle.webp" alt="An itemized receipt showing Karen owes Alex 25 cents" width="660" height="1434" loading="lazy"></span>
+      </li>
+    </ol>
+    <div class="follow" aria-hidden="true"><span class="phone" id="phone"><img class="on" src="assets/screens/report.webp" alt="" width="660" height="1434" loading="lazy"><img src="assets/screens/confirm.webp" alt="" width="660" height="1434" loading="lazy"><img src="assets/screens/settle.webp" alt="" width="660" height="1434" loading="lazy"><span class="inked" aria-hidden="true">Confirmed</span></span></div>
+  </div>
 </section>
 
-<section class="band">
-  <h2>What people put in the jar</h2>
-  <p class="intro">Thermostat crimes and mystery leftovers are also welcome.</p>
-  <ul class="jars">
-    <li style="background:#2D6E57"><img src="assets/icons/heart.webp" alt="" width="104" height="104" loading="lazy"><div><h3>Relationship Tax</h3><p class="who">For couples</p></div>
-      <dl><div><dt>Phone at dinner</dt><dd>$1.00</dd></div><div><dt>Wet towel on the bed</dt><dd>$0.25</dd></div></dl></li>
-    <li style="background:#7B4334"><img src="assets/icons/house.webp" alt="" width="104" height="104" loading="lazy"><div><h3>House Fines</h3><p class="who">For roommates</p></div>
-      <dl><div><dt>Dishes in the sink</dt><dd>$1.00</dd></div><div><dt>Finished the milk, said nothing</dt><dd>$0.50</dd></div></dl></li>
-    <li style="background:#3F6283"><img src="assets/icons/briefcase.webp" alt="" width="104" height="104" loading="lazy"><div><h3>Standup Tax</h3><p class="who">For coworkers</p></div>
-      <dl><div><dt>Late to standup</dt><dd>$2.00</dd></div><div><dt>Said “circle back”</dt><dd>$1.00</dd></div></dl></li>
-    <li style="background:#67658E"><img src="assets/icons/cocktail.webp" alt="" width="104" height="104" loading="lazy"><div><h3>Text My Ex Fund</h3><p class="who">Just for you</p></div>
-      <dl><div><dt>Texted my ex</dt><dd>$10.00</dd></div><div><dt>Pays out to</dt><dd>Savings</dd></div></dl></li>
-  </ul>
+<section class="rates">
+  <div class="intro">
+    <h2>The going rate</h2>
+    <p>You write the rules: what a slip costs, who it applies to and who gets paid. Here’s where other jars might start. Thermostat crimes are also welcome.</p>
+  </div>
+  <div class="sheet">
+    <section>
+      <header><span class="tile" style="--jar:#3E8F73"><img src="assets/icons/heart.webp" alt="" width="56" height="56" loading="lazy"></span><div><h3>Relationship Tax</h3><p>For couples</p></div></header>
+      <ul>
+        <li><span class="plate"><img src="assets/icons/phone.webp" alt="" width="44" height="44" loading="lazy"></span><span class="what">Phone at dinner</span><i></i><span class="amt">$1.00</span></li>
+        <li><span class="plate"><img src="assets/icons/towel.webp" alt="" width="44" height="44" loading="lazy"></span><span class="what">Wet towel on the bed</span><i></i><span class="amt">$0.25</span></li>
+        <li><span class="plate"><img src="assets/icons/tv.webp" alt="" width="44" height="44" loading="lazy"></span><span class="what">Watched ahead without me</span><i></i><span class="amt">$5.00</span></li>
+      </ul>
+    </section>
+    <section>
+      <header><span class="tile" style="--jar:#BE6B54"><img src="assets/icons/house.webp" alt="" width="56" height="56" loading="lazy"></span><div><h3>House Fines</h3><p>For roommates</p></div></header>
+      <ul>
+        <li><span class="plate"><img src="assets/icons/dishes.webp" alt="" width="44" height="44" loading="lazy"></span><span class="what">Dishes, allegedly “soaking”</span><i></i><span class="amt">$1.00</span></li>
+        <li><span class="plate"><img src="assets/icons/cookie.webp" alt="" width="44" height="44" loading="lazy"></span><span class="what">Ate the last one, said nothing</span><i></i><span class="amt">$0.50</span></li>
+        <li><span class="plate"><img src="assets/icons/trash.webp" alt="" width="44" height="44" loading="lazy"></span><span class="what">Balanced it on the full trash</span><i></i><span class="amt">$1.00</span></li>
+      </ul>
+    </section>
+    <section>
+      <header><span class="tile" style="--jar:#5583AE"><img src="assets/icons/briefcase.webp" alt="" width="56" height="56" loading="lazy"></span><div><h3>Standup Tax</h3><p>For coworkers</p></div></header>
+      <ul>
+        <li><span class="plate"><img src="assets/icons/coffee.webp" alt="" width="44" height="44" loading="lazy"></span><span class="what">Late to standup</span><i></i><span class="amt">$2.00</span></li>
+        <li><span class="plate"><img src="assets/icons/speech.webp" alt="" width="44" height="44" loading="lazy"></span><span class="what">Said “circle back”</span><i></i><span class="amt">$1.00</span></li>
+        <li><span class="plate"><img src="assets/icons/laptop.webp" alt="" width="44" height="44" loading="lazy"></span><span class="what">Typing during the meeting</span><i></i><span class="amt">$1.00</span></li>
+      </ul>
+    </section>
+    <section>
+      <header><span class="tile" style="--jar:#7E7BB5"><img src="assets/icons/cocktail.webp" alt="" width="56" height="56" loading="lazy"></span><div><h3>Text My Ex Fund</h3><p>Just for you, paid out to savings</p></div></header>
+      <ul>
+        <li><span class="plate"><img src="assets/icons/phone.webp" alt="" width="44" height="44" loading="lazy"></span><span class="what">Texted my ex</span><i></i><span class="amt">$10.00</span></li>
+        <li><span class="plate"><img src="assets/icons/bleep.webp" alt="" width="44" height="44" loading="lazy"></span><span class="what">Swore about my ex</span><i></i><span class="amt">$1.00</span></li>
+        <li><span class="plate"><img src="assets/icons/alarm.webp" alt="" width="44" height="44" loading="lazy"></span><span class="what">Snoozed three times</span><i></i><span class="amt">$0.50</span></li>
+      </ul>
+    </section>
+  </div>
 </section>
 
-<section class="band money">
+<section class="fine-print">
   <h2>The Jar never touches your money</h2>
-  <p class="intro">It keeps a tally of small IOUs between people who trust each other. You do the paying yourselves.</p>
-  <div class="cols">
-    <div><h3>Venmo, if you use it</h3><p>Add a Venmo username and settling up can open Venmo with the amount filled in. The Jar never learns whether you sent it.</p></div>
-    <div><h3>Small on purpose</h3><p>Rules are capped per slip and per day. Past the daily cap, a slip goes on the record at $0.00, so a terrible week stays funny.</p></div>
-    <div><h3>Leave when you like</h3><p>Walk away from a jar and any balance is cleared. Your old entries stay in its history.</p></div>
-  </div>
+  <dl>
+    <div><dt>What it does instead</dt><dd>Keeps a tally of small IOUs between people who trust each other. You do the paying yourselves.</dd></div>
+    <div><dt>Venmo, if you use it</dt><dd>Add a Venmo username and settling up can open Venmo with the amount filled in. The Jar never learns whether you sent it.</dd></div>
+    <div><dt>Terrible weeks</dt><dd>Rules can be capped. Past the cap, a slip goes on the record at $0.00, so a bad day stays funny.</dd></div>
+    <div><dt>Leaving</dt><dd>Walk away from a jar and any balance is cleared. Your old entries stay in its history.</dd></div>
+    <div><dt>Who can see it</dt><dd>The people in the jar. Jars are invite-only, and strangers can’t browse or search for them.</dd></div>
+    <div><dt>Your data</dt><dd>No ads and no trackers. You sign in with Apple and we never receive your email address. You can delete your account in the app. <a href="privacy/">Read the privacy policy</a></dd></div>
+    <div><dt>Who made it</dt><dd>Karen Situ, who also answers the email. Send a bug, an idea or a complaint about your roommate’s dishes. <a href="support/">Get in touch</a></dd></div>
+  </dl>
 </section>
 
-<section class="band split">
-  <div>
-    <h2>Jars are invite-only</h2>
-    <ul>
-      <li>Everyone in a jar sees its rules, notes and history. Strangers can’t browse or search for it.</li>
-      <li>The app has no ads and no trackers.</li>
-      <li>You sign in with Apple. We never receive your email address.</li>
-      <li>You can delete your account from inside the app.</li>
-    </ul>
-    <p><a href="privacy/">Read the privacy policy</a></p>
+<section class="last">
+  <div class="printer" id="receipt">
+    <div class="receipt-paper">
+      <p class="shop">Your visit</p>
+      <p class="when" id="when">The Jar’s website</p>
+      <ul id="lines"><li class="none">Nothing reported. Suspicious.</li></ul>
+      <p class="net">Net</p>
+      <p class="who">You owe the jar</p>
+      <p class="sum roll" id="sum">$0.00</p>
+      <p class="sign"><img src="assets/mark.svg" alt="" width="12" height="17"><b>The Jar</b><span>We just keep score.</span></p>
+    </div>
   </div>
   <div>
-    <h2>One person made this</h2>
-    <p>Karen Situ makes The Jar and answers its email. Send a bug, an idea or a complaint about your roommate’s dishes.</p>
-    <p><a href="developer/">About the developer</a></p>
-    <p><a href="support/">Get support</a></p>
+    <h2>Somebody left dishes in the sink. That’s a dollar.</h2>
+    <a class="badge" data-store href="https://apps.apple.com/app/id6801817488"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="180" height="60"></a>
+    <p class="under">Free, with no ads or in-app purchases. For adults 18 and over.</p>
   </div>
-</section>
-
-<section class="band last">
-  <img class="big" src="assets/jar.webp" alt="" width="492" height="718" loading="lazy">
-  <h2>Somebody left dishes in the sink. That’s a dollar.</h2>
-  <p><a class="badge" data-store href="https://apps.apple.com/app/id6801817488"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="180" height="60"></a></p>
-  <p class="under">Free, with no ads or in-app purchases. For adults 18 and over.</p>
 </section>
 </main>
 
@@ -237,41 +200,6 @@
 </footer>
 
 <script src="config.js"></script>
-<script>
-  // Tapping an offence drops it in the jar and adds its price to the label.
-  (function () {
-    var jar = document.getElementById("jar"), out = document.getElementById("total");
-    var cents = 925;
-    var still = matchMedia("(prefers-reduced-motion: reduce)");
-    function land(add) {
-      cents += add;
-      out.textContent = "$" + (cents / 100).toFixed(2);
-    }
-    document.querySelectorAll(".offence").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var add = +b.dataset.cents, img = b.querySelector("img");
-        if (still.matches || !img.animate) return land(add);
-        var from = img.getBoundingClientRect(), to = jar.getBoundingClientRect();
-        var ghost = img.cloneNode();
-        ghost.style.cssText = "position:absolute;z-index:3;pointer-events:none;margin:0;width:" + from.width + "px;height:" + from.height +
-          "px;left:" + (from.left + scrollX) + "px;top:" + (from.top + scrollY) + "px";
-        document.body.appendChild(ghost);
-        var dx = to.left + to.width * 0.5 - from.left - from.width / 2;
-        var dy = to.top + to.height * 0.2 - from.top - from.height / 2;
-        ghost.animate([
-          { transform: "none" },
-          { transform: "translate(" + dx + "px," + (dy - 40) + "px) rotate(20deg) scale(.7)", offset: 0.65, easing: "ease-in" },
-          { transform: "translate(" + dx + "px," + (dy + 25) + "px) rotate(30deg) scale(.15)", opacity: 0.3 }
-        ], { duration: 560, easing: "ease-out" }).onfinish = function () {
-          ghost.remove();
-          land(add);
-          jar.animate([{ rotate: "0deg" }, { rotate: "-2.5deg" }, { rotate: "2deg" }, { rotate: "0deg" }], { duration: 320 });
-        };
-      });
-    });
-    var url = (window.THEJAR || {}).appStore;
-    if (url) document.querySelectorAll("[data-store]").forEach(function (a) { a.href = url; });
-  })();
-</script>
+<script src="home.js"></script>
 </body>
 </html>
