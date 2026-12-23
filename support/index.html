@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support — The Jar</title>
-<meta name="description" content="Help with The Jar for iPhone: getting the beta, joining a jar, invites, settling up, deleting your account, and how to reach us.">
-<meta name="theme-color" content="#DAE6DF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A1411" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Help with The Jar for iPhone: getting the app, joining a jar, invites, settling up, deleting your account, and how to reach us.">
+<meta name="theme-color" content="#DEE4E9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1014" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../site.css">
@@ -52,12 +52,11 @@
 
   <h1>Need a hand?</h1>
   <p class="standfirst">
-    The Jar is a small app made by one person, so you'll get a reply from the person who
-    made it. Bugs, ideas, confusion — all welcome.
+    The Jar is a small app made by one person, and that person answers the email. Send
+    bugs, ideas or plain confusion.
   </p>
 
   <div class="callout" id="contact">
-    <p class="eyebrow">Get in touch</p>
     <h2>Email works best.</h2>
     <p>
       Say what you were trying to do, what happened instead, and how to make it happen
@@ -70,19 +69,17 @@
   </div>
 
   <section id="beta">
-    <p class="eyebrow">Getting the app</p>
-    <h2>The Jar is in beta on iPhone.</h2>
+    <h2>The Jar is on the App Store.</h2>
     <p style="color: var(--ink-2)">
-      It ships through TestFlight, Apple's beta app. Install TestFlight from the App Store,
-      then open the invite link — you'll get one from whoever invited you, or from us.
+      It's listed as <strong>Accountability Jar</strong>. If someone invited you, install it,
+      sign in, then open their invite link again.
     </p>
-    <p id="beta-cta"></p>
+    <p id="beta-cta"><a class="badge" href="https://apps.apple.com/app/id6801817488"><img src="../assets/app-store-badge.svg" alt="Download on the App Store" width="165" height="55"></a></p>
     <p class="fine">Requires iOS 26 or later · Sign in with Apple · no email, no password.</p>
   </section>
 
   <section>
-    <p class="eyebrow">Common questions</p>
-    <h2>Quick answers.</h2>
+    <h2>Common questions</h2>
 
     <div class="qa">
       <details>
@@ -149,6 +146,7 @@
       <a href="../">Home</a>
       <a href="../privacy/">Privacy policy</a>
       <a href="../terms/">Terms of use</a>
+      <a href="../developer/">Developer</a>
       <a href="../join/">Join a jar</a>
     </nav>
     <p>The Jar records obligations between people. It does not hold, move, or transfer money.</p>
@@ -162,7 +160,7 @@
     var cfg = window.THEJAR || {};
     var cta = document.getElementById("beta-cta");
     if (cfg.appStore) {
-      cta.innerHTML = '<a class="button" href="' + cfg.appStore + '">Get it on the App Store</a>';
+      cta.querySelector("a").href = cfg.appStore;
     } else if (cfg.testflight) {
       cta.innerHTML = '<a class="button" href="' + cfg.testflight + '">Join the TestFlight beta</a>';
     } else {

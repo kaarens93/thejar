@@ -2,446 +2,275 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Jar — Set the rule. Break the rule. Pay the price.</title>
-<meta name="description" content="A shared ledger for the small stuff. Agree on what costs what, keep score honestly, and settle up however you already do. iPhone, in beta.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Jar — a swear jar for any rule</title>
+<meta name="description" content="The Jar is a swear jar you can point at anything. Put a price on the habit, report it when it happens, and settle up however you already do. Free for iPhone.">
+<meta name="apple-itunes-app" content="app-id=6801817488">
+<link rel="canonical" href="https://kaarens93.github.io/thejar/">
 <meta property="og:title" content="The Jar">
-<meta property="og:description" content="Set the rule. Break the rule. Pay the price. A shared ledger for the small stuff.">
+<meta property="og:description" content="A swear jar you can point at anything. Set the rule. Break the rule. Pay the price.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://kaarens93.github.io/thejar/">
 <meta property="og:image" content="https://kaarens93.github.io/thejar/assets/app-icon.png">
-<meta name="theme-color" content="#DAE6DF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A1411" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#DEE4E9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1014" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="site.css">
-<style>/* ── The receipt: the hero artefact, and the page's whole concept ── */
+<style>
+  body { overflow-x: clip; }
+  .band { padding: clamp(3.5rem, 8vw, 6.5rem) max(1.25rem, calc((100vw - 70rem) / 2)); }
+  .band h2 { font-size: clamp(1.875rem, 4.6vw, 3rem); line-height: 1.06; margin-bottom: 0.9rem; max-width: 20ch; }
+  .band .intro { color: var(--ink-2); font-size: 1.125rem; max-width: 36rem; }
 
-  .receipt {
-    background: var(--paper);
-    border: 1px solid var(--edge);
-    border-radius: 14px;
-    padding: 1.375rem 1.25rem 1.125rem;
-    box-shadow: 0 1px 2px var(--shadow), 0 18px 40px -24px var(--shadow);
-    font-family: var(--mono);
-    font-size: 0.8125rem;
-    font-variant-numeric: tabular-nums;
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+         padding: 1.25rem max(1.25rem, calc((100vw - 70rem) / 2)); }
+  .top .home { display: flex; align-items: center; gap: 0.6rem; color: var(--ink); text-decoration: none; }
+  .top nav { display: flex; gap: clamp(0.9rem, 3vw, 1.75rem); }
+  .top nav a { color: var(--ink-2); text-decoration: none; font-size: 0.9375rem; padding: 0.6rem 0; }
+  .top nav a:hover { color: var(--ink); text-decoration: underline; }
+
+  /* Hero: the jar, and the things that put money in it. */
+  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem; align-items: center;
+          padding: 1.5rem max(1.25rem, calc((100vw - 70rem) / 2)) 5rem; }
+  .hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.25rem); }
+  .hero .standfirst { margin-bottom: 1.75rem; }
+  .kind { margin: 0 0 0.75rem; color: var(--ink-2); font-weight: 600; }
+  .under { color: var(--ink-2); font-size: 0.875rem; margin: 1rem 0 0; }
+
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr) minmax(0, 1fr); align-items: center; position: relative; }
+  .side { display: flex; flex-direction: column; gap: 1.5rem; z-index: 1; }
+  .side:last-of-type button:nth-child(2), .side:first-of-type button:nth-child(2) { translate: 0 0; }
+  .offence { font: inherit; color: var(--ink); background: none; border: 0; padding: 0.35rem 0; cursor: pointer;
+             display: grid; justify-items: center; gap: 0.2rem; border-radius: 16px; }
+  .offence img { width: min(100%, 84px); height: auto; aspect-ratio: 1; transition: transform 0.16s ease; }
+  .offence:hover img { transform: translateY(-4px) rotate(-4deg); }
+  .offence:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .offence span { font-size: 0.8125rem; line-height: 1.2; color: var(--ink-2); text-align: center; }
+  .offence b { font: 700 0.875rem var(--mono); }
+  .jar { position: relative; width: 84%; margin: 0 auto; }
+  .jar img { display: block; width: 100%; height: auto; }
+  .jar::before { content: ""; position: absolute; left: -4%; right: -12%; bottom: -2.5%; height: 8%; border-radius: 50%; background: #0A141B40; }
+  .jar img { position: relative; }
+  .label { position: absolute; left: 50%; top: 63%; translate: -50% -50%; rotate: -2deg; width: 72%;
+           background: #EBDFCA; color: #16222B; border-radius: 8px; padding: 0.45rem 0.2rem; text-align: center; }
+  .label output { display: block; font: 700 clamp(1.15rem, 2.6vw, 1.95rem)/1.1 var(--mono); }
+  .label small { font-size: clamp(0.6875rem, 1.2vw, 0.8125rem); color: #4A5B66; }
+  .try { grid-column: 1 / -1; text-align: center; font-size: 0.875rem; color: var(--ink-2); margin: 0.5rem 0 0; }
+
+  /* Steps */
+  .paper { background: var(--paper); }
+  .steps { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); }
+  .steps h3 { font-size: 1.3125rem; margin: 1.75rem 0 0.4rem; }
+  .steps p { color: var(--ink-2); font-size: 1rem; }
+  .phone { display: block; background: #11181D; padding: 2.4%; border-radius: 15.5% / 7.4%; max-width: 19rem; margin: 0 auto;
+           box-shadow: 0 26px 50px -26px #0A141B80; }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 13.9% / 6.4%; }
+
+  /* Jars people keep: the app's own tile colours */
+  .jars { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .jars li { color: #fff; border-radius: 26px; padding: clamp(1.25rem, 3vw, 2rem); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1.25rem; align-items: start; }
+  .jars img { width: clamp(64px, 9vw, 104px); height: auto; }
+  .jars h3 { font-size: 1.375rem; margin: 0; }
+  .jars .who { margin: 0 0 0.9rem; font-size: 0.9375rem; }
+  .jars dl { grid-column: 1 / -1; margin: 1rem 0 0; }
+  .jars dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-top: 1px solid #ffffff40; }
+  .jars dd { margin: 0; font-family: var(--mono); font-weight: 600; }
+
+  /* Money */
+  .money { background: #16222B; color: #EDF2F5; }
+  .money .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin-top: 2.5rem; }
+  .money .intro, .money .cols p { color: #B9C6CE; }
+  .money h3 { font-size: 1.1875rem; }
+
+  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 7vw, 6rem); }
+  .split h2 { font-size: clamp(1.625rem, 3.4vw, 2.25rem); }
+  .split p, .split li { color: var(--ink-2); }
+  .split ul { padding-left: 1.2rem; margin: 0 0 1.25rem; }
+  .split li { margin-bottom: 0.4rem; }
+
+  .last { background: var(--paper); text-align: center; }
+  .last h2 { margin-inline: auto; }
+  .last img.big { width: min(12rem, 45vw); height: auto; }
+  .home-foot { margin: 0; border: 0; padding: 2.5rem max(1.25rem, calc((100vw - 70rem) / 2)) 3rem; }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: minmax(0, 1fr); padding-bottom: 3.5rem; gap: 1.75rem; }
+    .stage { max-width: 34rem; width: 100%; margin: 0 auto; }
+    .steps { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; max-width: 26rem; margin-inline: auto; }
+    .phone { max-width: 16rem; }
+    .money .cols, .split { grid-template-columns: minmax(0, 1fr); }
   }
-  .receipt-head {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    font-size: 0.6875rem;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--ink-3);
+  @media (max-width: 620px) {
+    .jars { grid-template-columns: minmax(0, 1fr); }
+    .side { gap: 0.75rem; }
+    .top nav a.opt { display: none; }
   }
-
-  .dashes {
-    height: 1px;
-    margin: 0.875rem 0;
-    background-image: repeating-linear-gradient(to right, var(--rule) 0 4px, transparent 4px 7px);
-  }
-
-  .lines { display: flex; flex-direction: column; gap: 0.5rem; }
-
-  .line {
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    gap: 0.75rem;
-    align-items: baseline;
-  }
-  .line .who { font-weight: 600; }
-  .line .what { color: var(--ink-2); font-weight: 400; }
-  .line .times { color: var(--ink-3); font-size: 0.75rem; }
-  .line .amt { min-width: 4.25rem; text-align: right; }
-
-  .line.is-void .amt { color: var(--ink-3); text-decoration: line-through; }
-  .line.is-void .note {
-    display: block;
-    color: var(--ink-3);
-    font-size: 0.6875rem;
-    letter-spacing: 0.04em;
-  }
-
-  .total {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.75rem;
-    align-items: baseline;
-    font-size: 0.9375rem;
-    font-weight: 700;
-  }
-  .total .label {
-    font-size: 0.6875rem;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    font-weight: 600;
-  }
-  .total .amt { min-width: 4.25rem; text-align: right; }
-
-  .settle {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    align-items: baseline;
-    margin-top: 0.75rem;
-    font-size: 0.8125rem;
-  }
-  .settle .owes { color: var(--debt); font-weight: 600; }
-  .settle .flavour { color: var(--ink-3); font-style: italic; }
-
-  /* On load the tally accrues, because that is what the product does.
-     Static for anyone who has asked for less motion. */
-  .lines .line,
-  .receipt .total,
-  .receipt .settle { opacity: 1; }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .js .lines .line,
-    .js .receipt .total,
-    .js .receipt .settle {
-      opacity: 0;
-      transform: translateY(4px);
-      animation: land 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      animation-delay: var(--d, 0ms);
-    }
-  }
-  @keyframes land {
-    to { opacity: 1; transform: none; }
-  }
-
-/* ── Sections ─────────────────────────────────────────────── */
-
-
-
-
-
-  /* Steps are numbered because they genuinely are a sequence — you cannot
-     report against a rule you have not written. */
-  ol.steps {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1.75rem;
-    counter-reset: step;
-  }
-  ol.steps > li {
-    display: grid;
-    grid-template-columns: 2rem 1fr;
-    gap: 1rem;
-    counter-increment: step;
-  }
-  ol.steps > li::before {
-    content: counter(step, decimal-leading-zero);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--accent);
-    padding-top: 0.28rem;
-    font-variant-numeric: tabular-nums;
-  }
-  ol.steps h3 {
-    font-size: 1.0625rem;
-    font-weight: 700;
-    letter-spacing: -0.012em;
-    margin: 0 0 0.3rem;
-  }
-  ol.steps p { color: var(--ink-2); margin: 0; font-size: 0.9375rem; }
-
-  .sentence {
-    display: block;
-    font-family: var(--mono);
-    font-size: 0.8125rem;
-    line-height: 1.5;
-    color: var(--ink);
-    background: var(--paper);
-    border: 1px solid var(--edge);
-    border-radius: 10px;
-    padding: 0.75rem 0.875rem;
-    margin-top: 0.75rem;
-  }
-
-  .callout {
-    background: var(--paper);
-    border: 1px solid var(--edge);
-    border-radius: 14px;
-    padding: 1.5rem 1.375rem;
-    box-shadow: 0 1px 2px var(--shadow);
-  }
-  .callout h2 { margin-bottom: 0.75rem; }
-  .callout p { color: var(--ink-2); font-size: 0.9375rem; }
-
-  /* Jar types: mono label, then a real rule someone would actually write. */
-  .jars {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .jars > li { padding: 1.125rem 0; border-top: 1px solid var(--rule); }
-  .jars > li:last-child { border-bottom: 1px solid var(--rule); }
-  .jars .kind {
-    font-family: var(--mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .jars .name {
-    font-weight: 700;
-    letter-spacing: -0.012em;
-    margin: 0.2rem 0 0.15rem;
-  }
-  .jars .rule { color: var(--ink-2); font-size: 0.9375rem; margin: 0; }
-
-/* ── Call to action ───────────────────────────────────────── */
-
-  .cta { padding-top: 4.25rem; }
-  .cta h2 { margin-bottom: 1.5rem; }
-
-    .button:hover { transform: none; }
-  }
-
-  .cta .under {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--ink-3);
-    margin: 1rem 0 0;
-  }
-
+  @media (prefers-reduced-motion: reduce) { .offence img { transition: none; } .offence:hover img { transform: none; } }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header class="masthead">
-    <img class="mark" src="assets/mark.png" alt="" width="44" height="44">
-    <p class="wordmark">The Jar</p>
-    <span class="stamp">iPhone · Beta</span>
-  </header>
+<header class="top">
+  <a class="home" href="./"><img class="mark" src="assets/mark.png" alt="" width="44" height="44"><span class="wordmark">The Jar</span></a>
+  <nav aria-label="Main">
+    <a class="opt" href="#how">How it works</a>
+    <a href="privacy/">Privacy</a>
+    <a href="support/">Support</a>
+    <a href="developer/">Developer</a>
+  </nav>
+</header>
 
-  <h1>
-    Set the rule.<br>
-    Break the rule.
-    <span class="quiet">Pay the price.</span>
-  </h1>
-
-  <p class="standfirst">
-    A shared ledger for the small stuff. Agree on what costs what, keep score
-    honestly, and settle up however you already do.
-  </p>
-
-  <div class="receipt" role="img"
-       aria-label="A sample week in a jar called Relationship Tax: five entries totalling $11.25, of which Alex owes Karen $2.75 on balance.">
-    <div class="receipt-head">
-      <span>Relationship&nbsp;Tax</span>
-      <span>Week of Aug&nbsp;10</span>
-    </div>
-
-    <div class="dashes"></div>
-
-    <div class="lines" aria-hidden="true">
-      <div class="line" style="--d: 120ms">
-        <span><span class="who">Alex</span> <span class="what">left dishes in the sink</span></span>
-        <span class="times">×3</span>
-        <span class="amt">$3.00</span>
-      </div>
-      <div class="line" style="--d: 220ms">
-        <span><span class="who">Karen</span> <span class="what">had her phone at dinner</span></span>
-        <span class="times">×2</span>
-        <span class="amt">$2.00</span>
-      </div>
-      <div class="line" style="--d: 320ms">
-        <span><span class="who">Alex</span> <span class="what">said “circle back”</span></span>
-        <span class="times">×4</span>
-        <span class="amt">$4.00</span>
-      </div>
-      <div class="line" style="--d: 420ms">
-        <span><span class="who">Karen</span> <span class="what">left a wet towel on the bed</span></span>
-        <span class="times">×1</span>
-        <span class="amt">$0.25</span>
-      </div>
-      <div class="line" style="--d: 520ms">
-        <span><span class="who">Alex</span> <span class="what">was late to standup</span></span>
-        <span class="times">×1</span>
-        <span class="amt">$2.00</span>
-      </div>
-      <div class="line is-void" style="--d: 620ms">
-        <span>
-          <span class="who">Alex</span> <span class="what">left dishes in the sink</span>
-          <span class="note">daily cap reached — recorded, not charged</span>
-        </span>
-        <span class="times">×2</span>
-        <span class="amt">$2.00</span>
-      </div>
-    </div>
-
-    <div class="dashes"></div>
-
-    <div class="total" style="--d: 740ms" aria-hidden="true">
-      <span class="label">Total this week</span>
-      <span class="amt" data-count-to="11.25">$11.25</span>
-    </div>
-
-    <div class="settle" style="--d: 840ms" aria-hidden="true">
-      <span class="owes">Alex owes Karen $2.75</span>
-      <span class="flavour">“Adding up.”</span>
-    </div>
+<main>
+<section class="hero">
+  <div>
+    <p class="kind">A swear jar for any rule</p>
+    <h1>Set the rule. Break the rule. Pay the price.</h1>
+    <p class="standfirst">Put a price on the habit and someone you know on the other side. A dollar for dishes in the sink. Twenty-five cents for a wet towel on the bed, and yes, they will report you.</p>
+    <a class="badge" data-store href="https://apps.apple.com/app/id6801817488"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="180" height="60"></a>
+    <p class="under">Free for iPhone, iOS 26 or later. Listed as <strong>Accountability Jar</strong>.</p>
   </div>
 
-  <section>
-    <p class="eyebrow">How it works</p>
-    <h2>Three steps, and none of them involve your bank.</h2>
-
-    <ol class="steps">
-      <li>
-        <div>
-          <h3>Write the rule</h3>
-          <p>
-            Name the thing, set the price, pick who it applies to. The rule reads
-            back as a plain sentence, so there is nothing to argue about later.
-          </p>
-          <code class="sentence">If anyone breaks the rule “Dishes in the sink”, they owe $1.00 to Karen.</code>
-        </div>
-      </li>
-      <li>
-        <div>
-          <h3>Report it when it happens</h3>
-          <p>
-            You get sixty seconds to take it back. After that it goes to the person
-            it names, who can confirm or dispute it — and saying nothing for
-            forty-eight hours counts as confirming.
-          </p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <h3>Settle up</h3>
-          <p>
-            When you're ready, close the period and the jar hands you an itemised
-            receipt of who owes whom. You square it however you already do. The
-            Jar just remembers.
-          </p>
-        </div>
-      </li>
-    </ol>
-  </section>
-
-  <section>
-    <div class="callout">
-      <p class="eyebrow">The important part</p>
-      <h2>The Jar never touches money.</h2>
-      <p>
-        It holds nothing, moves nothing, and takes no cut. Every figure on this
-        page is a note between two people about what they owe each other — the
-        same as a tally on the fridge, with better arithmetic.
-      </p>
-      <p>
-        Nobody gets billed. Nobody gets chased. Leave a jar and your balance is
-        cleared, not collected.
-      </p>
+  <div class="stage" id="stage">
+    <div class="side">
+      <button class="offence" type="button" data-cents="100"><img src="assets/icons/bleep.webp" alt="" width="84" height="84"><span>Swearing</span><b>$1.00</b></button>
+      <button class="offence" type="button" data-cents="100"><img src="assets/icons/dishes.webp" alt="" width="84" height="84"><span>Dishes in the sink</span><b>$1.00</b></button>
+      <button class="offence" type="button" data-cents="25"><img src="assets/icons/towel.webp" alt="" width="84" height="84"><span>Towel on the bed</span><b>$0.25</b></button>
     </div>
-  </section>
+    <div class="jar" id="jar">
+      <img src="assets/jar.webp" alt="A green glass jar with a coin dropping into its lid" width="492" height="718">
+      <div class="label"><output id="total" aria-live="polite">$9.25</output><small>this week</small></div>
+    </div>
+    <div class="side">
+      <button class="offence" type="button" data-cents="100"><img src="assets/icons/phone.webp" alt="" width="84" height="84"><span>Phone at dinner</span><b>$1.00</b></button>
+      <button class="offence" type="button" data-cents="200"><img src="assets/icons/coffee.webp" alt="" width="84" height="84"><span>Late to standup</span><b>$2.00</b></button>
+      <button class="offence" type="button" data-cents="100"><img src="assets/icons/speech.webp" alt="" width="84" height="84"><span>“Circle back”</span><b>$1.00</b></button>
+    </div>
+    <p class="try">Guilty of something? Tap it.</p>
+  </div>
+</section>
 
-  <section>
-    <p class="eyebrow">Caps</p>
-    <h2>Nobody should owe $25 for one bad cuticle day.</h2>
-    <p style="color: var(--ink-2)">
-      Every rule carries a ceiling, and every jar carries another one on top.
-      Twenty dollars is the most a single entry can ever cost. Past the cap the
-      behavior is still recorded — at zero — because the point was always the
-      pattern rather than the payout.
-    </p>
-  </section>
+<section class="band paper" id="how">
+  <h2>How a dollar ends up in the jar</h2>
+  <p class="intro">You write the rules: what it costs, who it applies to and who gets paid.</p>
+  <ol class="steps">
+    <li>
+      <span class="phone"><img src="assets/screens/report.webp" alt="The report screen: choose the rule, choose who broke it, add a note" width="660" height="1434" loading="lazy"></span>
+      <h3>Catch it</h3>
+      <p>Pick the rule, then the culprit. Reporting yourself is allowed and, frankly, respected. You get sixty seconds to undo.</p>
+    </li>
+    <li>
+      <span class="phone"><img src="assets/screens/confirm.webp" alt="A pending report of a wet towel on the bed, with buttons to confirm or dispute" width="660" height="1434" loading="lazy"></span>
+      <h3>Own it, or dispute it</h3>
+      <p>The accused confirms or disputes. Forty-eight hours of silence counts as a yes.</p>
+    </li>
+    <li>
+      <span class="phone"><img src="assets/screens/settle.webp" alt="An itemized receipt showing Karen owes Alex 25 cents" width="660" height="1434" loading="lazy"></span>
+      <h3>Settle up</h3>
+      <p>One itemized receipt says who owes whom. Pay each other however you normally do, then mark it settled.</p>
+    </li>
+  </ol>
+</section>
 
-  <section>
-    <p class="eyebrow">What people keep in them</p>
-    <h2>One jar per relationship you are keeping score in.</h2>
-    <ul class="jars">
-      <li>
-        <p class="kind">Two people</p>
-        <p class="name">Relationship Tax</p>
-        <p class="rule">Dishes in the sink · Phone at dinner · Wet towel on the bed</p>
-      </li>
-      <li>
-        <p class="kind">A household</p>
-        <p class="name">House Fines</p>
-        <p class="rule">Trash not taken out · Someone else's dishes · Last of the milk</p>
-      </li>
-      <li>
-        <p class="kind">A team</p>
-        <p class="name">Standup Tax</p>
-        <p class="rule">Late to standup · Said “circle back” · Camera off, again</p>
-      </li>
-      <li>
-        <p class="kind">Just you</p>
-        <p class="name">Text My Ex Fund</p>
-        <p class="rule">Pays out to a label you choose, rather than to a person</p>
-      </li>
+<section class="band">
+  <h2>What people put in the jar</h2>
+  <p class="intro">Thermostat crimes and mystery leftovers are also welcome.</p>
+  <ul class="jars">
+    <li style="background:#2D6E57"><img src="assets/icons/heart.webp" alt="" width="104" height="104" loading="lazy"><div><h3>Relationship Tax</h3><p class="who">For couples</p></div>
+      <dl><div><dt>Phone at dinner</dt><dd>$1.00</dd></div><div><dt>Wet towel on the bed</dt><dd>$0.25</dd></div></dl></li>
+    <li style="background:#7B4334"><img src="assets/icons/house.webp" alt="" width="104" height="104" loading="lazy"><div><h3>House Fines</h3><p class="who">For roommates</p></div>
+      <dl><div><dt>Dishes in the sink</dt><dd>$1.00</dd></div><div><dt>Finished the milk, said nothing</dt><dd>$0.50</dd></div></dl></li>
+    <li style="background:#3F6283"><img src="assets/icons/briefcase.webp" alt="" width="104" height="104" loading="lazy"><div><h3>Standup Tax</h3><p class="who">For coworkers</p></div>
+      <dl><div><dt>Late to standup</dt><dd>$2.00</dd></div><div><dt>Said “circle back”</dt><dd>$1.00</dd></div></dl></li>
+    <li style="background:#67658E"><img src="assets/icons/cocktail.webp" alt="" width="104" height="104" loading="lazy"><div><h3>Text My Ex Fund</h3><p class="who">Just for you</p></div>
+      <dl><div><dt>Texted my ex</dt><dd>$10.00</dd></div><div><dt>Pays out to</dt><dd>Savings</dd></div></dl></li>
+  </ul>
+</section>
+
+<section class="band money">
+  <h2>The Jar never touches your money</h2>
+  <p class="intro">It keeps a tally of small IOUs between people who trust each other. You do the paying yourselves.</p>
+  <div class="cols">
+    <div><h3>Venmo, if you use it</h3><p>Add a Venmo username and settling up can open Venmo with the amount filled in. The Jar never learns whether you sent it.</p></div>
+    <div><h3>Small on purpose</h3><p>Rules are capped per slip and per day. Past the daily cap, a slip goes on the record at $0.00, so a terrible week stays funny.</p></div>
+    <div><h3>Leave when you like</h3><p>Walk away from a jar and any balance is cleared. Your old entries stay in its history.</p></div>
+  </div>
+</section>
+
+<section class="band split">
+  <div>
+    <h2>Jars are invite-only</h2>
+    <ul>
+      <li>Everyone in a jar sees its rules, notes and history. Strangers can’t browse or search for it.</li>
+      <li>The app has no ads and no trackers.</li>
+      <li>You sign in with Apple. We never receive your email address.</li>
+      <li>You can delete your account from inside the app.</li>
     </ul>
-  </section>
+    <p><a href="privacy/">Read the privacy policy</a></p>
+  </div>
+  <div>
+    <h2>One person made this</h2>
+    <p>Karen Situ makes The Jar and answers its email. Send a bug, an idea or a complaint about your roommate’s dishes.</p>
+    <p><a href="developer/">About the developer</a></p>
+    <p><a href="support/">Get support</a></p>
+  </div>
+</section>
 
-  <section class="cta">
-    <h2>Currently in beta on iPhone.</h2>
-    <a class="button" id="cta" href="support/#beta">Join the TestFlight beta</a>
-    <p class="under">Requires iOS 26 · Sign in with Apple · No email, no password</p>
-  </section>
+<section class="band last">
+  <img class="big" src="assets/jar.webp" alt="" width="492" height="718" loading="lazy">
+  <h2>Somebody left dishes in the sink. That’s a dollar.</h2>
+  <p><a class="badge" data-store href="https://apps.apple.com/app/id6801817488"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="180" height="60"></a></p>
+  <p class="under">Free, with no ads or in-app purchases. For adults 18 and over.</p>
+</section>
+</main>
 
-  <footer>
-    <nav aria-label="Site">
-      <a href="privacy/">Privacy policy</a>
-      <a href="terms/">Terms of use</a>
-      <a href="support/">Support</a>
-      <a href="join/">Join a jar</a>
-    </nav>
-    <p>The Jar records obligations between people. It does not hold, move, or transfer money.</p>
-    <p>Balances are agreements, not debts, and are not enforceable by anyone including us.</p>
-    <p>18+. Sample figures throughout — Alex and Karen are not real, but the dishes are.</p>
-  </footer>
+<footer class="home-foot">
+  <nav aria-label="Site">
+    <a href="privacy/">Privacy policy</a>
+    <a href="terms/">Terms of use</a>
+    <a href="support/">Support</a>
+    <a href="developer/">Developer</a>
+    <a href="join/">Join a jar</a>
+  </nav>
+  <p>The Jar records obligations between people. It does not hold, move, or transfer money. Names and figures shown are samples.</p>
+  <p>© 2026 Karen Situ. Apple, the Apple logo and iPhone are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+</footer>
 
-</div>
 <script src="config.js"></script>
 <script>
-  document.documentElement.classList.add("js");
-
-  // The total counts itself up as the lines land. One orchestrated moment,
-  // matched to what the product actually does, and skipped entirely for
-  // anyone who has asked for less motion.
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const totalEl = document.querySelector("[data-count-to]");
-
-  if (totalEl && !reduced.matches) {
-    const target = parseFloat(totalEl.dataset.countTo);
-    const money = (n) => "$" + n.toFixed(2);
-    const start = 900;
-    const duration = 620;
-
-    totalEl.textContent = money(0);
-
-    window.setTimeout(() => {
-      const t0 = performance.now();
-      const tick = (now) => {
-        const p = Math.min(1, (now - t0) / duration);
-        const eased = 1 - Math.pow(1 - p, 3);
-        totalEl.textContent = money(target * eased);
-        if (p < 1) requestAnimationFrame(tick);
-        else totalEl.textContent = money(target);
-      };
-      requestAnimationFrame(tick);
-    }, start);
-  }
-</script>
-<script>
-  // The beta button goes straight to TestFlight once there is a public link to go to.
+  // Tapping an offence drops it in the jar and adds its price to the label.
   (function () {
-    var cta = document.getElementById("cta");
-    var cfg = window.THEJAR || {};
-    if (cfg.appStore) { cta.href = cfg.appStore; cta.textContent = "Get it on the App Store"; }
-    else if (cfg.testflight) { cta.href = cfg.testflight; }
+    var jar = document.getElementById("jar"), out = document.getElementById("total");
+    var cents = 925;
+    var still = matchMedia("(prefers-reduced-motion: reduce)");
+    function land(add) {
+      cents += add;
+      out.textContent = "$" + (cents / 100).toFixed(2);
+    }
+    document.querySelectorAll(".offence").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var add = +b.dataset.cents, img = b.querySelector("img");
+        if (still.matches || !img.animate) return land(add);
+        var from = img.getBoundingClientRect(), to = jar.getBoundingClientRect();
+        var ghost = img.cloneNode();
+        ghost.style.cssText = "position:absolute;z-index:3;pointer-events:none;margin:0;width:" + from.width + "px;height:" + from.height +
+          "px;left:" + (from.left + scrollX) + "px;top:" + (from.top + scrollY) + "px";
+        document.body.appendChild(ghost);
+        var dx = to.left + to.width * 0.5 - from.left - from.width / 2;
+        var dy = to.top + to.height * 0.2 - from.top - from.height / 2;
+        ghost.animate([
+          { transform: "none" },
+          { transform: "translate(" + dx + "px," + (dy - 40) + "px) rotate(20deg) scale(.7)", offset: 0.65, easing: "ease-in" },
+          { transform: "translate(" + dx + "px," + (dy + 25) + "px) rotate(30deg) scale(.15)", opacity: 0.3 }
+        ], { duration: 560, easing: "ease-out" }).onfinish = function () {
+          ghost.remove();
+          land(add);
+          jar.animate([{ rotate: "0deg" }, { rotate: "-2.5deg" }, { rotate: "2deg" }, { rotate: "0deg" }], { duration: 320 });
+        };
+      });
+    });
+    var url = (window.THEJAR || {}).appStore;
+    if (url) document.querySelectorAll("[data-store]").forEach(function (a) { a.href = url; });
   })();
 </script>
 </body>

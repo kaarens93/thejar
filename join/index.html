@@ -6,8 +6,8 @@
 <title>Join a jar — The Jar</title>
 <meta name="description" content="You've been invited to a jar. Open the invite in The Jar for iPhone.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#DAE6DF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A1411" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#DEE4E9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1014" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../site.css">
@@ -38,7 +38,7 @@
   }
   button.code:hover { background: color-mix(in srgb, var(--canvas) 60%, transparent); }
   button.code:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-  .copied {
+  .invite p.copied {
     font-family: var(--mono);
     font-size: 0.75rem;
     color: var(--ink-3);
@@ -51,6 +51,7 @@
   .steps-mini { text-align: left; color: var(--ink-2); font-size: 0.9375rem; margin: 1.5rem auto 0; max-width: 26rem; }
   .steps-mini ol { padding-left: 1.25rem; margin: 0.4rem 0 0; }
   .steps-mini li { margin-bottom: 0.35rem; }
+  .actions .badge { align-self: center; }
   .fallback { display: none; }
   .fallback.on { display: block; }
   .not-iphone { color: var(--ink-3); font-size: 0.875rem; margin-top: 1.25rem; }
@@ -81,13 +82,13 @@
 
     <div class="actions">
       <a class="button block" id="open" href="#">Open in The Jar</a>
-      <a class="button secondary block" id="get" href="../support/#beta">Get the app</a>
+      <a class="badge" id="get" href="https://apps.apple.com/app/id6801817488"><img src="../assets/app-store-badge.svg" alt="Download on the App Store" width="165" height="55"></a>
     </div>
 
     <div class="steps-mini fallback" id="fallback">
       <strong>Don't have The Jar yet?</strong>
       <ol>
-        <li>Install TestFlight from the App Store, then The Jar through the link above.</li>
+        <li>Get it from the App Store with the button above. It’s listed there as <strong>Accountability Jar</strong>.</li>
         <li>Sign in with Apple and pick a name.</li>
         <li>Come back and tap <em>Open in The Jar</em> — or tap <strong>+</strong> → <strong>Join with a code</strong> and type the code in.</li>
       </ol>
@@ -133,7 +134,7 @@
     var fallback = document.getElementById("fallback");
     var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-    if (cfg.appStore) { get.href = cfg.appStore; get.textContent = "Get it on the App Store"; }
+    if (cfg.appStore) { get.href = cfg.appStore; }
     else if (cfg.testflight) { get.href = cfg.testflight; get.textContent = "Get the beta on TestFlight"; }
 
     if (!code) {

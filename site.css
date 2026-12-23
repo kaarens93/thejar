@@ -4,21 +4,22 @@
    resolves whether the viewer chose a theme or left it on system. */
 
 :root {
-  --canvas:      #DAE6DF;
-  --canvas-deep: #BDD0C6;
-  --paper:       #E9F0EB;
-  --ink:         #11241F;
-  --ink-2:       #4E615B;
-  --ink-3:       #6E7F79;
+  --canvas:      #DEE4E9;
+  --canvas-deep: #C3CDD6;
+  --paper:       #F1F4F7;
+  --ink:         #16222B;
+  --ink-2:       #4A5B66;
+  --ink-3:       #5C6C76;
   --accent:      #0FA88E;
-  --accent-deep: #0B7F6C;
+  --accent-deep: #0B7D69;
   --on-accent:   #FFFFFF;
-  --debt:        #B5533A;
-  --rule:        #11241F26;
-  --edge:        #11241F1F;
-  --shadow:      #11241F14;
+  --debt:        #C04A26;
+  --rule:        #16222B26;
+  --edge:        #16222B1F;
+  --shadow:      #16222B14;
 
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --round: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 
   --col: 42rem;
@@ -27,35 +28,35 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --canvas:      #0A1411;
-    --canvas-deep: #040C0A;
-    --paper:       #10201B;
-    --ink:         #E9F2ED;
-    --ink-2:       #9FB0AA;
-    --ink-3:       #7E8F89;
+    --canvas:      #0A1014;
+    --canvas-deep: #04080B;
+    --paper:       #131C23;
+    --ink:         #EAF0F4;
+    --ink-2:       #A3B2BC;
+    --ink-3:       #8696A1;
     --accent:      #5DCAA5;
     --accent-deep: #8ADFC3;
     --on-accent:   #041210;
     --debt:        #E08A6B;
-    --rule:        #E9F2ED2E;
-    --edge:        #E9F2ED26;
+    --rule:        #EAF0F42E;
+    --edge:        #EAF0F426;
     --shadow:      #00000059;
   }
 }
 
 :root[data-theme="dark"] {
-  --canvas:      #0A1411;
-  --canvas-deep: #040C0A;
-  --paper:       #10201B;
-  --ink:         #E9F2ED;
-  --ink-2:       #9FB0AA;
-  --ink-3:       #7E8F89;
+  --canvas:      #0A1014;
+  --canvas-deep: #04080B;
+  --paper:       #131C23;
+  --ink:         #EAF0F4;
+  --ink-2:       #A3B2BC;
+  --ink-3:       #8696A1;
   --accent:      #5DCAA5;
   --accent-deep: #8ADFC3;
   --on-accent:   #041210;
   --debt:        #E08A6B;
-  --rule:        #E9F2ED2E;
-  --edge:        #E9F2ED26;
+  --rule:        #EAF0F42E;
+  --edge:        #EAF0F426;
   --shadow:      #00000059;
 }
 
@@ -132,6 +133,7 @@ h1 {
   margin: 0 0 1.125rem;
   text-wrap: balance;
 }
+h1, h2, h3, .wordmark, .button { font-family: var(--round); }
 h1 .quiet { color: var(--ink-3); display: block; }
 
 .standfirst {
@@ -259,14 +261,18 @@ code {
   .button:hover { transform: none; }
 }
 
+/* Apple's badge, unmodified, with the clear space its guidelines ask for. */
+.badge { display: inline-block; margin: 0.5rem 0; border-radius: 9px; }
+.badge img { display: block; height: auto; }
+.badge:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
 /* ── Small print ──────────────────────────────────────────── */
 
 footer {
   margin-top: 4.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--rule);
-  font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   line-height: 1.7;
   color: var(--ink-3);
   letter-spacing: 0.01em;
